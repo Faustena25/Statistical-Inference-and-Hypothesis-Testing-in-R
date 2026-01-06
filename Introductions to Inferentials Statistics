@@ -1,0 +1,78 @@
+Inferential statistics allows us to draw conclusions about a population based on data from a sample. While descriptive statistics summarize observed data (e.g., mean, variance), inferential statistics uses probability to make generalizations, estimate parameters, or test hypotheses.
+
+Key Concepts: Population vs. Sample, Parameter vs. Statistic
+
+Population: The entire group of interest (e.g., all adults in a country). Denoted by N (size).
+Sample: A subset of the population used for analysis (e.g., 1,000 surveyed adults). Denoted by n (size). Samples should be random and representative to avoid bias.
+Parameter: A numerical summary of the population (fixed but unknown, e.g., population mean μ, proportion π, variance σ²).
+Statistic: A numerical summary of the sample (known, used to estimate parameters, e.g., sample mean \bar{x}, proportion \hat{p}, variance s²).
+
+
+Characteristics of a Good Estimator
+A good estimator of a parameter θ should have these properties:
+
+Sufficiency: Captures all information from the sample about θ (via the factor theorem).
+Unbiasedness: Expected value E(\hat{\theta}) = θ (on average correct; no systematic over/underestimation).
+Consistency: As sample size n → ∞, \hat{\theta} converges in probability to θ (improves with more data).
+Efficiency: Among unbiased estimators, has the smallest variance (most precise; often achieves Cramér-Rao lower bound).
+
+Methods of Estimation: Maximum Likelihood Estimation (MLE)
+MLE finds parameter values that maximize the likelihood of observing the sample data. For data x₁, ..., xₙ from distribution f(x; θ):
+
+Likelihood L(θ) = ∏ f(xᵢ; θ)
+Log-likelihood ℓ(θ) = ∑ log f(xᵢ; θ) (easier to maximize)
+\hat{\theta}_{MLE} = arg max ℓ(θ) (often by setting derivative to zero).
+
+MLE is consistent, asymptotically efficient, and normal, but may be biased in small samples.
+Concept of Large and Small Samples
+
+Large samples (n ≥ 30 typically): Central Limit Theorem applies; sampling distributions approximate normal. Use z-tests.
+Small samples (n < 30): Use t-distributions if data normal (more spread to account for uncertainty).
+
+Hypothesis Tests for Means (Normal Populations)
+These use t or z statistics under normality.
+
+
+Single sample mean test: H₀: μ = μ₀
+Test statistic: t = (\bar{x} - μ₀)/(s/√n) (small n, unknown σ); z for large n/known σ.
+Independent samples mean test: Compare μ₁ and μ₂ (two groups).
+t = (\bar{x}₁ - \bar{x}₂)/√(s_p²(1/n₁ + 1/n₂)) (pooled variance if equal); separate variances otherwise.
+Paired sample mean test: For dependent samples (e.g., before/after).
+Test differences dᵢ; t on mean of differences.
+
+Tests for Variances (Normal Populations)
+
+Single variance: H₀: σ² = σ₀²
+Statistic: χ² = (n-1)s²/σ₀² ~ χ²_{n-1}.
+Equality of two variances: H₀: σ₁² = σ₂²
+F = s₁²/s₂² ~ F_{n₁-1, n₂-1}.
+
+en.wikipedia.orgChi-squared distribution - Wikipedia
+Tests for Proportions (Large Samples, Normal Approximation)
+
+Single proportion: H₀: p = p₀
+z = (\hat{p} - p₀)/√(p₀(1-p₀)/n)
+Equality of two proportions: H₀: p₁ = p₂
+z on difference, using pooled \hat{p}.
+
+Chi-Square Tests
+For categorical data (contingency tables).
+
+Goodness of fit: Does data fit expected distribution? χ² = ∑ (O_i - E_i)²/E_i
+Independence of attributes: Are two variables independent in a table?
+Other: Homogeneity, etc.
+
+Analysis of Variance (ANOVA)
+Compares means of 3+ groups. Assumptions: Normality, equal variances (homoscedasticity), independence.
+
+One-way: One factor (e.g., treatments). Partition variance: Total = Between groups + Within groups. F = MSB/MSW.
+Two-way: Two factors, with/without interaction (effect of one factor depends on the other).
+
+
+Multiple Comparison Tests
+If ANOVA rejects H₀ (at least one mean differs), post-hoc tests identify which:
+
+Tukey's method: Compares all pairs with honest significant difference (HSD = q √(MSW/n)).
+Critical difference (CD): Similar, often in agricultural contexts (e.g., Fisher's LSD with adjustments).
+
+These control family-wise error rate.
